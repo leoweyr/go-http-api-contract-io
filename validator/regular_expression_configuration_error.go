@@ -1,14 +1,8 @@
 package validator
 
-import (
-	"fmt"
-	"net/http"
+import "fmt"
 
-	"go.leoweyr.com/go-http-api-contract-io/v5/response"
-)
-
-var _ response.RespondableError = (*RegularExpressionConfigurationError)(nil)
-
+// RegularExpressionConfigurationError indicates an invalid or incomplete regexp validation tag declaration.
 type RegularExpressionConfigurationError struct {
 	cause error
 }
@@ -21,14 +15,6 @@ func (configurationError *RegularExpressionConfigurationError) Error() string {
 	return fmt.Sprintf("regular expression configuration: %v", configurationError.cause)
 }
 
-func (configurationError *RegularExpressionConfigurationError) StatusCode() int {
-	return http.StatusInternalServerError
-}
-
-func (configurationError *RegularExpressionConfigurationError) Message() string {
-	return "INTERNAL_ERROR"
-}
-
-func (configurationError *RegularExpressionConfigurationError) Details() any {
-	return nil
+func (configurationError *RegularExpressionConfigurationError) Unwrap() error {
+	return configurationError.cause
 }

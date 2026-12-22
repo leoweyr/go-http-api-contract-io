@@ -1,4 +1,4 @@
-package client
+package preprocessor
 
 import (
 	"net/http"

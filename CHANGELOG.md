@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+# [6.0.0](https://github.com/leoweyr/go-http-api-contract-io/compare/v5.0.0...v6.0.0) (2026-12-22)
+### Refactor
+
+* [**breaking**] reorganize library into client, server and validator top-level packages ([e6bd0da](https://github.com/leoweyr/go-http-api-contract-io/commit/e6bd0da678e6cb83bc1efb848693b328c15825f1)) [@leoweyr](https://github.com/leoweyr)
+
+
+
 # [5.0.0](https://github.com/leoweyr/go-http-api-contract-io/compare/v4.1.0...v5.0.0) (2026-10-14)
 ### Features
 
