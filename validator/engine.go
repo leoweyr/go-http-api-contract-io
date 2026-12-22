@@ -1,7 +1,6 @@
 package validator
 
 import (
-	"errors"
 	"fmt"
 	"reflect"
 	"regexp"
@@ -10,8 +9,6 @@ import (
 	"unicode/utf8"
 
 	validation "github.com/go-playground/validator/v10"
-
-	"go.leoweyr.com/go-http-api-contract-io/v5/response"
 )
 
 type Engine struct {
@@ -222,26 +219,7 @@ func (engine *Engine) ValidateStruct(payload any) error {
 	return engine.validationLibraryEngine.Struct(payload)
 }
 
-func (engine *Engine) FormatValidationError(validationError error) response.RespondableError {
-	var configurationError *RegularExpressionConfigurationError
-
-	if errors.As(validationError, &configurationError) {
-		return configurationError
-	}
-
-	var details map[string]string = engine.errorFormatter.FormatValidationErrors(validationError)
-
-	return NewValidationError(details)
-}
-
-func (engine *Engine) FormatHeaderValidationError(validationError error) response.RespondableError {
-	var configurationError *RegularExpressionConfigurationError
-
-	if errors.As(validationError, &configurationError) {
-		return configurationError
-	}
-
-	var details map[string]string = engine.errorFormatter.FormatValidationErrors(validationError)
-
-	return NewHeaderValidationError(details)
+// FormatValidationErrors formats validation or JSON payload errors into a field-to-rule map.
+func (engine *Engine) FormatValidationErrors(validationError error) map[string]string {
+	return engine.errorFormatter.FormatValidationErrors(validationError)
 }

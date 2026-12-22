@@ -1,9 +1,9 @@
-package validator
+package validation
 
 import (
 	"net/http"
 
-	"go.leoweyr.com/go-http-api-contract-io/v5/response"
+	"go.leoweyr.com/go-http-api-contract-io/v6/server/response"
 )
 
 const validationFailedMessage string = "VALIDATION_FAILED"
