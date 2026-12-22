@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+# [6.1.0](https://github.com/leoweyr/go-http-api-contract-io/compare/v6.0.0...v6.1.0) (2026-12-22)
+### Features
+
+* **middleware:** add panic recoverer ([a1336db](https://github.com/leoweyr/go-http-api-contract-io/commit/a1336dbe981aa1a10c059393c1777993707a783d)) [@leoweyr](https://github.com/leoweyr)
+
+
+
 # [6.0.0](https://github.com/leoweyr/go-http-api-contract-io/compare/v5.0.0...v6.0.0) (2026-12-22)
 ### Refactor
 
